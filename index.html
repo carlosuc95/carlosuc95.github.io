@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Rubio | Software Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            purple: '#6E07F3',
+                            dark: '#141c3a',
+                            lightPurple: '#EBE3FF',
+                            success: '#5BE2A4',
+                            darkBg: '#0b1126'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-illustration { max-width: 600px; }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800 bg-white dark:bg-brand-darkBg dark:text-gray-200 transition-colors duration-300">
+
+    <!-- NAVBAR -->
+    <nav class="container mx-auto px-6 py-6 flex justify-between items-center bg-white dark:bg-brand-darkBg transition-colors duration-300">
+        <div class="text-brand-purple font-bold text-2xl tracking-tight">
+            CR<span class="text-brand-dark dark:text-white">.</span>
+        </div>
+        <div class="flex items-center gap-4">
+            <!-- Selector de Idioma -->
+            <button id="lang-toggle" onclick="toggleLanguage()" class="text-sm font-semibold bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-3 py-1.5 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">
+                EN
+            </button>
+            
+            <!-- Toggle Modo Oscuro -->
+            <button onclick="toggleDarkMode()" class="text-gray-600 dark:text-gray-400 hover:text-brand-purple dark:hover:text-brand-success p-2 text-xl" title="Cambiar modo">
+                <i id="dark-icon" class="fa-solid fa-moon"></i>
+            </button>
+
+            <a href="mailto:carlosrubiocl@gmail.com" data-i18n="nav-contact" class="border-2 border-brand-purple text-brand-purple hover:bg-brand-purple hover:text-white dark:text-purple-400 dark:border-purple-400 dark:hover:bg-purple-400 dark:hover:text-brand-dark transition-all duration-300 font-medium rounded-full px-5 py-1.5 text-sm md:text-base">
+                Contáctame
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="container mx-auto px-6 pt-16 pb-24 text-center">
+        <h1 data-i18n="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-dark dark:text-white mb-6 leading-tight">
+            Software Engineer & Full-stack Developer
+        </h1>
+        <p data-i18n="hero-subtitle" class="text-xl md:text-2xl text-gray-600 dark:text-gray-400 font-normal max-w-3xl mx-auto mb-12">
+            Diseño e implemento soluciones escalables, desde billeteras digitales bancarias hasta arquitecturas cloud robustas.
+        </p>
+        
+        <!-- Avatar Central -->
+        <!-- <div class="flex justify-center mb-16">
+            <div class="w-40 h-40 bg-brand-lightPurple dark:bg-gray-800 rounded-full flex items-center justify-center text-brand-purple dark:text-purple-400 text-6xl shadow-inner">
+                <i class="fa-solid fa-code-laptop"></i>
+            </div>
+        </div> -->
+
+        <!-- Imagen conceptual inferior -->
+        <div class="w-full max-w-4xl mx-auto mt-8">
+            <img src="https://mattfarley.ca/img/hero-devices.svg" alt="Devices" class="w-full h-auto mx-auto hero-illustration dark:opacity-90">
+        </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="bg-brand-purple text-white py-24 text-center dark:bg-purple-900/40">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 data-i18n="about-title" class="text-3xl font-bold mb-6">Hola, soy Carlos. Un gusto saludarte.</h2>
+            <p data-i18n="about-text" class="text-lg md:text-xl leading-relaxed font-light">
+                Soy Ingeniero Civil en Computación e Informática graduado con alto honor. Mi trayectoria profesional de más de 6 años de experiencia se centra en el desarrollo de software seguro y de alto impacto, liderando integraciones críticas en la banca, automatizaciones en el sector retail y plataformas gubernamentales.<br><br> Soy un apasionado de la arquitectura de software limpia, las soluciones cloud eficientes y las herramientas de IA generativa para optimizar flujos de ingeniería.
+            </p>
+        </div>
+    </section>
+
+    <!-- TARJETA DE HABILIDADES & STACK -->
+    <section class="relative px-6 -mt-16 pb-20">
+        <div class="container mx-auto max-w-6xl bg-white dark:bg-brand-dark bg-opacity-100 rounded-3xl shadow-xl border border-gray-100 dark:border-gray-800 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200 dark:divide-gray-800 text-center overflow-hidden">
+            
+            <!-- Frontend / Frameworks / Lenguajes -->
+            <div class="p-10 flex flex-col items-center bg-white dark:bg-gray-900">
+                <div class="w-14 h-14 bg-brand-purple/10 text-brand-purple dark:text-purple-400 rounded-full flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h3 data-i18n="skill-card-1-title" class="text-xl font-bold text-brand-dark dark:text-white mb-4">Front-end & Mobile Apps</h3>
+                <p data-i18n="skill-card-1-desc" class="text-gray-600 dark:text-gray-400 mb-6 text-sm px-2">Me apasiona construir interfaces interactivas, dinámicas y modulares que optimicen la experiencia del usuario.</p>
+                <h4 data-i18n="skill-frameworks" class="text-brand-purple dark:text-purple-400 font-medium mb-2">Frameworks & Herramientas:</h4>
+                <p class="text-gray-700 dark:text-gray-300 font-light leading-7">
+                    VueJs, React, React Native, Angular, SwiftUI, Jetpack Compose.
+                </p>
+                <br>
+                <h4 data-i18n="skill-languages" class="text-brand-purple dark:text-purple-400 font-medium mb-2">Lenguajes de Programación:</h4>
+                <p class="text-gray-700 dark:text-gray-300 font-light leading-7">
+                    JavaScript, TypeScript, Swift, Kotlin.
+                </p>
+            </div>
+
+            <!-- Backend / Core -->
+            <div class="p-10 flex flex-col items-center bg-white dark:bg-gray-900">
+                <div class="w-14 h-14 bg-brand-purple/10 text-brand-purple dark:text-purple-400 rounded-full flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-terminal"></i>
+                </div>
+                <h3 data-i18n="skill-card-2-title" class="text-xl font-bold text-brand-dark dark:text-white mb-4">Back-end & Data</h3>
+                <p data-i18n="skill-card-2-desc" class="text-gray-600 dark:text-gray-400 mb-6 text-sm px-2">Estructuro lógicas de negocio robustas, modelos de datos optimizados y flujos transaccionales altamente seguros.</p>
+                <h4 data-i18n="skill-frameworks" class="text-brand-purple dark:text-purple-400 font-medium mb-2">Frameworks & Herramientas:</h4>
+                <p class="text-gray-700 dark:text-gray-300 font-light leading-7">
+                    NestJS, Spring Boot, Express.js.
+                </p>
+                <br>
+                <h4 data-i18n="skill-languages" class="text-brand-purple dark:text-purple-400 font-medium mb-2">Lenguajes y Bases de Datos:</h4>
+                <p class="text-gray-700 dark:text-gray-300 font-light leading-7">
+                    NodeJS (TypeScript), Java, Python.<br>
+                    PostgreSQL, Oracle, SQL Server, MongoDB, RDS, DynamoDB.
+                </p>
+            </div>
+
+            <!-- Cloud / DevOps / AI -->
+            <div class="p-10 flex flex-col items-center bg-white dark:bg-gray-900">
+                <div class="w-14 h-14 bg-brand-purple/10 text-brand-purple dark:text-purple-400 rounded-full flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                </div>
+                <h3 data-i18n="skill-card-3-title" class="text-xl font-bold text-brand-dark dark:text-white mb-4">Cloud & DevOps</h3>
+                <p data-i18n="skill-card-3-desc" class="text-gray-600 dark:text-gray-400 mb-6 text-sm px-2">Migro infraestructura a la nube y automatizo procesos mediante Infraestructura como Código (IaC).</p>
+                <h4 data-i18n="skill-cloud" class="text-brand-purple dark:text-purple-400 font-medium mb-2">Ecosistema Cloud e IA:</h4>
+                <p class="text-gray-700 dark:text-gray-300 font-light leading-7">
+                    AWS, Terraform, Kubernetes, Docker, CI/CD, Git.<br>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 block mt-2">IA Tools:</span>
+                    Kiro, Copilot, Gemini, Claude CLI, Kimi.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EXPERIENCIA LABORAL -->
+    <section class="container mx-auto px-6 py-12 max-w-5xl">
+        <div class="text-center mb-16">
+            <h2 data-i18n="exp-title" class="text-3xl md:text-4xl font-bold text-brand-dark dark:text-white mb-4">Mi Trayectoria Reciente</h2>
+            <p data-i18n="exp-subtitle" class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">He tenido la oportunidad de colaborar en diferentes sectores clave como banca, retail y salud pública.</p>
+        </div>
+
+        <div class="space-y-12">
+            <!-- Consorcio Chile -->
+            <div class="bg-gray-50 dark:bg-gray-900 p-8 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col md:flex-row justify-between items-start gap-4">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span data-i18n="job1-date" class="text-xs font-bold uppercase tracking-wider bg-brand-lightPurple text-brand-purple dark:bg-purple-950 dark:text-purple-300 px-3 py-1 rounded-full">Nov. 2024 - Presente</span>
+                        <span data-i18n="job1-type" class="text-xs font-medium text-gray-500 dark:text-gray-400"><i class="fa-solid fa-laptop-house mr-1"></i> Híbrido, Las Condes</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-dark dark:text-white">Software Engineer — Consorcio Chile</h3>
+                    <ul class="list-disc pl-5 text-gray-700 dark:text-gray-300 space-y-2 font-light">
+                        <li data-i18n="job1-bullet1">Implementación de billeteras digitales móviles (<span class="font-medium text-brand-purple dark:text-purple-400">Google Wallet y Apple Pay</span>) para diversificar canales de pago</li>
+                        <li data-i18n="job1-bullet2">Desarrollo e implementación de mejoras críticas al proceso de onboarding de sucursal virtual, incluyendo migración de claves y prevención de fraudes.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Ripley Chile -->
+            <div class="bg-gray-50 dark:bg-gray-900 p-8 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col md:flex-row justify-between items-start gap-4">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span data-i18n="job2-date" class="text-xs font-bold uppercase tracking-wider bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full">Sep. 2022 - Abr. 2024</span>
+                        <span data-i18n="job2-type" class="text-xs font-medium text-gray-500 dark:text-gray-400"><i class="fa-solid fa-laptop-house mr-1"></i> Híbrido, Las Condes</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-dark dark:text-white">Software Engineer — Ripley Chile</h3>
+                    <ul class="list-disc pl-5 text-gray-700 dark:text-gray-300 space-y-2 font-light">
+                        <li data-i18n="job2-bullet1">Automatización de flujos operativos internos y procesos de back-office a través del desarrollo de una aplicación interna para KAMs y Marketing.</li>
+                        <li data-i18n="job2-bullet2">Migración de procesos hacia el ecosistema de <span class="font-medium text-brand-purple dark:text-purple-400">AWS</span> utilizando transformación y mapeos de datos a través de <span class="font-medium">Terraform</span>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Ministerio de Salud de Chile -->
+            <div class="bg-gray-50 dark:bg-gray-900 p-8 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm flex flex-col md:flex-row justify-between items-start gap-4">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span data-i18n="job3-date" class="text-xs font-bold uppercase tracking-wider bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full">Feb. 2021 - Ago. 2022</span>
+                        <span data-i18n="job3-type" class="text-xs font-medium text-gray-500 dark:text-gray-400"><i class="fa-solid fa-building mr-1"></i> Presencial, Stgo. Centro</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-brand-dark dark:text-white">Software Engineer — Ministerio de Salud de Chile</h3>
+                    <ul class="list-disc pl-5 text-gray-700 dark:text-gray-300 space-y-2 font-light">
+                        <li data-i18n="job3-bullet1">Diseño y desarrollo completo desde cero de la plataforma web para el "Registro Nacional de Agresiones contra Profesionales de la Salud".</li>
+                        <li data-i18n="job3-bullet2">Implementación de un módulo de encuestas dinámicas bajo la Unidad de Gestión Centralizada de Casos (UGCC), acelerando el análisis de indicadores críticos hospitalarios a nivel ministerial.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN INTERESES Y DETALLES EXTRAS -->
+    <section class="bg-gray-50 dark:bg-gray-900/50 border-t border-b border-gray-100 dark:border-gray-800 py-16">
+        <div class="container mx-auto px-6 max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div>
+                <h4 data-i18n="extra-lang-title" class="text-xl font-bold text-brand-dark dark:text-white mb-4"><i class="fa-solid fa-language text-brand-purple dark:text-purple-400 mr-2"></i> Idiomas</h4>
+                <p data-i18n="extra-lang-body" class="text-gray-700 dark:text-gray-300 font-light leading-relaxed">
+                    <strong>Español:</strong> Nativo.<br>
+                    <strong>Inglés:</strong> Fluido (Competencia operativa para interacciones profesionales internacionales y de negocio, Nivel B2).
+                </p>
+            </div>
+            <div>
+                <h4 data-i18n="extra-interests-title" class="text-xl font-bold text-brand-dark dark:text-white mb-4"><i class="fa-solid fa-heart text-brand-purple dark:text-purple-400 mr-2"></i> Intereses</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span data-i18n="interest-1" class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-4 py-1.5 rounded-full text-sm shadow-sm">Levantamiento de pesas</span>
+                    <span data-i18n="interest-2" class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-4 py-1.5 rounded-full text-sm shadow-sm">Guitarra Clásica</span>
+                    <span data-i18n="interest-3" class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-4 py-1.5 rounded-full text-sm shadow-sm">Cine</span>
+                    <span class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-4 py-1.5 rounded-full text-sm shadow-sm">The Office</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-dark text-white text-center py-16 dark:bg-gray-950">
+        <div class="container mx-auto px-6 max-w-3xl space-y-8">
+            <div class="text-brand-success font-bold text-3xl tracking-tight">CR<span class="text-white">.</span></div>
+            <p data-i18n="footer-desc" class="text-gray-400 font-light text-lg">
+                Viviendo y aprendiendo un día a la vez. Diseñado con pasión en Santiago, Chile.
+            </p>
+            
+            <div class="flex justify-center gap-6 text-2xl pt-4">
+                <a href="mailto:carlosrubiocl@gmail.com" class="w-12 h-12 rounded-full border border-gray-700 hover:border-brand-success hover:text-brand-success flex items-center justify-center transition-all duration-300" title="Email">
+                    <i class="fa-solid fa-envelope text-lg"></i>
+                </a>
+            </div>
+
+            <div class="text-gray-500 text-sm pt-8 border-t border-gray-800 dark:border-gray-900">
+                &copy; 2026 Carlos Rubio. Powered by Tailwind CSS.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERNACIONALIZACIÓN Y MODO OSCURO (JAVASCRIPT) -->
+    <script>
+        // Diccionario de Traducciones
+        const translations = {
+            es: {
+                "nav-contact": "Contáctame",
+                "hero-title": "Software Engineer & Full-stack Developer",
+                "hero-subtitle": "Diseño e implemento soluciones escalables, desde billeteras digitales bancarias hasta arquitecturas cloud robustas.",
+                "about-title": "Hola, soy Carlos. Un gusto saludarte.",
+                "about-text": "Soy Ingeniero Civil en Computación e Informática graduado con alto honor. Mi trayectoria profesional se centra en el desarrollo de software seguro y de alto impacto, liderando integraciones críticas en la banca, automatizaciones en el sector retail y plataformas gubernamentales desde cero. Soy un apasionado de la arquitectura de software limpia, las soluciones cloud eficientes y las herramientas de IA generativa para optimizar flujos de ingeniería.",
+                "skill-card-1-title": "Front-end & Apps",
+                "skill-card-1-desc": "Me apasiona construir interfaces interactivas, dinámicas y modulares que optimicen la experiencia del usuario.",
+                "skill-frameworks": "Frameworks & Herramientas:",
+                "skill-card-2-title": "Back-end & Data",
+                "skill-card-2-desc": "Estructuro lógicas de negocio robustas, modelos de datos optimizados y flujos transaccionales altamente seguros.",
+                "skill-languages": "Lenguajes y Bases de Datos:",
+                "skill-card-3-title": "Cloud & DevOps",
+                "skill-card-3-desc": "Migro infraestructura a la nube y automatizo procesos mediante Infraestructura como Código (IaC).",
+                "skill-cloud": "Ecosistema Cloud e IA:",
+                "exp-title": "Mi Trayectoria Reciente",
+                "exp-subtitle": "He tenido la oportunidad de colaborar en diferentes sectores clave como banca, retail y salud pública.",
+                "job1-date": "Nov. 2024 - Presente",
+                "job1-type": "Híbrido, Las Condes",
+                "job1-bullet1": "Implementación de billeteras digitales móviles (Google Wallet y Apple Pay) para diversificar canales de pago, logrando una fuerte adopción y ahorros de 25k USD gracias al desarrollo en módulos nativos.",
+                "job1-bullet2": "Desarrollo e implementación de mejoras críticas al proceso de onboarding de sucursal virtual, incluyendo migración de claves y prevención de fraudes.",
+                "job2-date": "Sep. 2022 - Abr. 2024",
+                "job2-type": "Híbrido, Las Condes",
+                "job2-bullet1": "Automatización de flujos operativos internos y procesos de back-office a través del desarrollo de una aplicación interna para KAMs y Marketing.",
+                "job2-bullet2": "Migración de procesos hacia el ecosistema de AWS utilizando transformación y mapeos de datos a través de Terraform.",
+                "job3-date": "Feb. 2021 - Ago. 2022",
+                "job3-type": "Presencial, Stgo. Centro",
+                "job3-bullet1": "Diseño y desarrollo completo desde cero de la plataforma web para el \"Registro Nacional de Agresiones contra Profesionales de la Salud\".",
+                "job3-bullet2": "Implementación de un módulo de encuestas dinámicas bajo la Unidad de Gestión Centralizada de Casos (UGCC), acelerando el análisis de indicadores críticos hospitalarios a nivel ministerial.",
+                "extra-lang-title": "Idiomas",
+                "extra-lang-body": "<strong>Español:</strong> Nativo.<br><strong>Inglés:</strong> Fluido (Competencia operativa para interacciones profesionales internacionales y de negocio, Nivel B2).",
+                "extra-interests-title": "Intereses",
+                "interest-1": "Levantamiento de pesas",
+                "interest-2": "Guitarra Clásica",
+                "interest-3": "Cine",
+                "footer-desc": "Viviendo y aprendiendo un día a la vez. Diseñado con pasión en Santiago, Chile."
+            },
+            en: {
+                "nav-contact": "Contact Me",
+                "hero-title": "Software Engineer & Full-stack Developer",
+                "hero-subtitle": "I design and build scalable solutions, from digital banking wallets to robust cloud architectures.",
+                "about-title": "Hi, I'm Carlos. Nice to meet you.",
+                "about-text": "I am a Computer Science Engineer graduated with High Honors. My professional career focuses on developing secure and high-impact software, leading critical integrations in banking, automatization in the retail sector, and government platforms from scratch. I am passionate about clean software architecture, efficient cloud solutions, and generative AI tools to optimize engineering workflows.",
+                "skill-card-1-title": "Front-end & Apps",
+                "skill-card-1-desc": "I love building interactive, dynamic, and modular interfaces that optimize user experience.",
+                "skill-frameworks": "Frameworks & Tools:",
+                "skill-card-2-title": "Back-end & Data",
+                "skill-card-2-desc": "I structure robust business logic, optimized data models, and highly secure transactional pipelines.",
+                "skill-languages": "Languages & Databases:",
+                "skill-card-3-title": "Cloud & DevOps",
+                "skill-card-3-desc": "I migrate infrastructure to the cloud and automate processes using Infrastructure as Code (IaC).",
+                "skill-cloud": "Cloud Ecosystem & AI:",
+                "exp-title": "My Recent Journey",
+                "exp-subtitle": "I've had the opportunity to collaborate across key sectors such as banking, retail, and public health.",
+                "job1-date": "Nov. 2024 - Present",
+                "job1-type": "Hybrid, Las Condes",
+                "job1-bullet1": "Led the successful implementation of mobile digital wallets (Google Wallet and Apple Pay) to diversify the bank's transactional payment channels, achieving strong client adoption and a $25k USD savings due to native module knowledge.",
+                "job1-bullet2": "Developed and implemented new core features for the virtual branch onboarding process, such as credential migrations and fraud prevention systems.",
+                "job2-date": "Sep. 2022 - Apr. 2024",
+                "job2-type": "Hybrid, Las Condes",
+                "job2-bullet1": "Automated internal operational business flows and back-office processes by building an internal application for KAMs and Marketing teams.",
+                "job2-bullet2": "Migrated legacy processes and developments into AWS cloud environments using Terraform for Infrastructure as Code.",
+                "job3-date": "Feb. 2021 - Aug. 2022",
+                "job3-type": "On-site, Stgo. Centro",
+                "job3-bullet1": "Designed and developed from scratch a web platform for the \"National Registry of Assaults against Healthcare Professionals.\"",
+                "job3-bullet2": "Developed and deployed a dynamic survey module under the Centralized Case Management Unit (UGCC), increasing consolidation speed and analysis of hospital performance metrics.",
+                "extra-lang-title": "Languages",
+                "extra-lang-body": "<strong>Spanish:</strong> Native.<br><strong>English:</strong> Fluent (Professional working proficiency for international interactions, B2 Level).",
+                "extra-interests-title": "Interests",
+                "interest-1": "Weightlifting",
+                "interest-2": "Classical Guitar",
+                "interest-3": "Cinema",
+                "footer-desc": "Living and learning one day at a time. Designed with passion in Santiago, Chile."
+            }
+        };
+
+        let currentLang = 'es';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            document.getElementById('lang-toggle').innerText = currentLang === 'es' ? 'EN' : 'ES';
+            
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    if (element.tagName === 'P' && key === 'extra-lang-body') {
+                        element.innerHTML = translations[currentLang][key];
+                    } else {
+                        element.innerText = translations[currentLang][key];
+                    }
+                }
+            });
+        }
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('dark-icon');
+            
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                html.classList.add('dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+            }
+        }
+    </script>
+</body>
+</html>
